@@ -273,5 +273,890 @@
         <p>Proyek Lab Sains Data (P8) • S1 Bisnis Digital FEB Universitas Diponegoro • 2026</p>
     </footer>
 
+    <style>
+        #p8-qris-section,
+        #p8-qris-modal-backdrop {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            box-sizing: border-box;
+        }
+        #p8-qris-section *,
+        #p8-qris-modal-backdrop * {
+            box-sizing: border-box;
+        }
+        #p8-qris-section button:not(:disabled),
+        #p8-qris-modal-backdrop button:not(:disabled),
+        #p8-qris-section label[for] {
+            cursor: pointer;
+        }
+        #p8-qris-section button:disabled,
+        #p8-qris-modal-backdrop button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        #p8-qris-section button:focus-visible,
+        #p8-qris-section input:focus-visible,
+        #p8-qris-modal-backdrop button:focus-visible {
+            outline: 3px solid #2563eb;
+            outline-offset: 3px;
+            box-shadow: 0 0 0 2px #ffffff;
+        }
+        .p8-nb-band {
+            background-color: #eef2f6;
+            border-top: 3px solid #000000;
+            padding: 2.25rem 1rem 3rem;
+        }
+        .p8-nb-shell {
+            max-width: 72rem;
+            margin: 0 auto;
+        }
+        .p8-nb-card {
+            background-color: #fbf9f2;
+            color: #000000;
+            border: 3px solid #000000;
+            border-radius: 8px;
+            box-shadow: 8px 8px 0px 0px #000000;
+            padding: 1.25rem;
+        }
+        .p8-nb-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        .p8-nb-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .p8-nb-toprow {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .p8-nb-emblem-box {
+            width: 4.5rem;
+            height: 4.5rem;
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 6px;
+            box-shadow: 4px 4px 0px 0px #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .p8-nb-stamp {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 4px;
+            padding: 0.3rem 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .p8-nb-title {
+            font-size: clamp(1.4rem, 3.2vw, 1.95rem);
+            font-weight: 800;
+            line-height: 1.2;
+            color: #000000;
+            margin: 0;
+        }
+        .p8-nb-desc {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #1f2937;
+            margin: 0;
+        }
+        .p8-nb-ticket {
+            background-color: #e8b923;
+            color: #000000;
+            border: 3px solid #000000;
+            border-radius: 6px;
+            padding: 0.95rem 1.1rem;
+            box-shadow: 4px 4px 0px 0px #000000;
+        }
+        .p8-nb-ticket-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: block;
+        }
+        .p8-nb-ticket-amount {
+            font-size: clamp(1.5rem, 3.5vw, 2.05rem);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+            margin-top: 0.2rem;
+            word-break: break-word;
+        }
+        .p8-nb-ticket-note {
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+        .p8-nb-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+        .p8-nb-field-title {
+            font-size: 0.875rem;
+            font-weight: 800;
+            color: #000000;
+            margin: 0 0 0.5rem 0;
+            display: block;
+        }
+        .p8-nb-presets {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+        .p8-nb-btn {
+            min-height: 48px;
+            border: 3px solid #000000;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 0.65rem 0.85rem;
+            box-shadow: 4px 4px 0px 0px #000000;
+            background-color: #ffffff;
+            color: #000000;
+            text-align: center;
+        }
+        .p8-nb-preset-btn[aria-pressed="true"] {
+            background-color: #e8b923;
+            color: #000000;
+            box-shadow: 2px 2px 0px 0px #000000;
+        }
+        .p8-nb-input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+        .p8-nb-input-group {
+            display: flex;
+            align-items: stretch;
+            flex: 1 1 13rem;
+            min-width: 0;
+            border: 3px solid #000000;
+            border-radius: 6px;
+            background-color: #ffffff;
+            box-shadow: 4px 4px 0px 0px #000000;
+            overflow: hidden;
+        }
+        .p8-nb-prefix {
+            background-color: #000000;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 0 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+        .p8-nb-input {
+            width: 100%;
+            min-width: 0;
+            min-height: 48px;
+            border: 0;
+            padding: 0.65rem 0.85rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #000000;
+            background-color: #ffffff;
+            font-variant-numeric: tabular-nums;
+            scroll-margin-bottom: 8rem;
+        }
+        .p8-nb-clear-btn {
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 0.85rem;
+            padding: 0.65rem 1rem;
+            flex: 0 0 auto;
+        }
+        .p8-nb-status {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: 0.75rem 0.9rem;
+            border: 2px solid #000000;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 0.85rem;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+        .p8-nb-status[data-state="error"] {
+            border-width: 3px;
+            border-color: #d93829;
+            background-color: #ffffff;
+        }
+        .p8-nb-status[data-state="empty"] {
+            border-color: #2563eb;
+            background-color: #ffffff;
+        }
+        .p8-nb-status-tag {
+            display: inline-block;
+            padding: 0.15rem 0.45rem;
+            border: 2px solid #000000;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            background-color: #e8b923;
+            color: #000000;
+        }
+        .p8-nb-status[data-state="error"] .p8-nb-status-tag {
+            background-color: #d93829;
+            color: #ffffff;
+        }
+        .p8-nb-status[data-state="empty"] .p8-nb-status-tag {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .p8-nb-cta {
+            width: 100%;
+            min-height: 54px;
+            background-color: #d93829;
+            color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 6px;
+            box-shadow: 5px 5px 0px 0px #000000;
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 0.85rem 1.25rem;
+            text-transform: uppercase;
+        }
+        .p8-nb-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: rgba(0, 0, 0, 0.78);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .p8-nb-modal-backdrop[hidden] {
+            display: none !important;
+        }
+        .p8-nb-modal {
+            width: 100%;
+            max-width: 30rem;
+            max-height: 90dvh;
+            overflow-y: auto;
+            background-color: #fbf9f2;
+            color: #000000;
+            border: 3px solid #000000;
+            border-radius: 8px;
+            box-shadow: 8px 8px 0px 0px #000000;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .p8-nb-modal-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .p8-nb-close-btn {
+            min-width: 44px;
+            min-height: 44px;
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.45rem 0.8rem;
+        }
+        .p8-nb-summary-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        .p8-nb-summary-cell {
+            background-color: #e8b923;
+            border: 3px solid #000000;
+            border-radius: 6px;
+            padding: 0.75rem 0.9rem;
+        }
+        .p8-nb-ref-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.95rem;
+            font-weight: 800;
+            word-break: break-all;
+            margin-top: 0.2rem;
+        }
+        .p8-nb-qr-stage {
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 6px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 16.5rem;
+            text-align: center;
+            gap: 0.65rem;
+        }
+        .p8-nb-qr-caption {
+            display: inline-block;
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+        }
+        .p8-nb-modal-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        .p8-nb-action-blue {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .p8-nb-disclosure {
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 6px;
+            padding: 0.85rem 0.95rem;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #1f2937;
+        }
+        @media (min-width: 640px) {
+            .p8-nb-band {
+                padding: 3rem 1.5rem 3.5rem;
+            }
+            .p8-nb-card {
+                padding: 1.75rem;
+            }
+            .p8-nb-presets {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+            .p8-nb-summary-grid,
+            .p8-nb-modal-actions {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (min-width: 1024px) {
+            .p8-nb-band {
+                padding: 3.5rem 2rem 4rem;
+            }
+            .p8-nb-card {
+                padding: 2.25rem;
+            }
+            .p8-nb-grid {
+                grid-template-columns: 5fr 7fr;
+                gap: 2.25rem;
+                align-items: start;
+            }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .p8-nb-btn,
+            .p8-nb-cta,
+            .p8-nb-close-btn {
+                transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
+            }
+            .p8-nb-btn:hover:not(:disabled),
+            .p8-nb-cta:hover:not(:disabled) {
+                transform: translate(-2px, -2px);
+                box-shadow: 6px 6px 0px 0px #000000;
+            }
+            .p8-nb-btn:active:not(:disabled),
+            .p8-nb-cta:active:not(:disabled) {
+                transform: translate(2px, 2px);
+                box-shadow: 2px 2px 0px 0px #000000;
+            }
+            .p8-nb-close-btn:hover:not(:disabled) {
+                background-color: #d93829;
+            }
+        }
+    </style>
+
+    <aside id="p8-qris-section" class="p8-nb-band" aria-labelledby="p8-qris-heading">
+        <div class="p8-nb-shell">
+            <div class="p8-nb-card">
+                <div class="p8-nb-grid">
+                    <div class="p8-nb-intro">
+                        <div class="p8-nb-toprow">
+                            <div class="p8-nb-emblem-box" aria-hidden="true">
+                                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect x="8" y="48" width="40" height="7" rx="2" fill="#2563eb" stroke="#000000" stroke-width="3"/>
+                                    <path d="M13 24H43V39C43 43.9706 38.9706 48 34 48H22C17.0294 48 13 43.9706 13 39V24Z" fill="#e8b923" stroke="#000000" stroke-width="3"/>
+                                    <rect x="13" y="29" width="30" height="7" fill="#d93829" stroke="#000000" stroke-width="3"/>
+                                    <path d="M43 27H49C52.3137 27 55 29.6863 55 33C55 36.3137 52.3137 39 49 39H43" stroke="#000000" stroke-width="3"/>
+                                    <path d="M21 18V11" stroke="#000000" stroke-width="3" stroke-linecap="square"/>
+                                    <path d="M28 18V9" stroke="#d93829" stroke-width="3" stroke-linecap="square"/>
+                                    <path d="M35 18V11" stroke="#000000" stroke-width="3" stroke-linecap="square"/>
+                                </svg>
+                            </div>
+                            <span class="p8-nb-stamp">SIMULASI QRIS</span>
+                        </div>
+
+                        <div>
+                            <h2 id="p8-qris-heading" class="p8-nb-title">Traktir Kopi Tim Riset P8</h2>
+                            <p class="p8-nb-desc" style="margin-top: 0.45rem;">
+                                Apresiasi dokumentasi eksperimen data terbuka kami. Pilih nominal cepat atau isi nominal kustom untuk membuka tiket simulasi QRIS.
+                            </p>
+                        </div>
+
+                        <div class="p8-nb-ticket" aria-live="polite">
+                            <span class="p8-nb-ticket-label">Nominal Terpilih</span>
+                            <div id="p8-selected-display" class="p8-nb-ticket-amount">Rp25.000</div>
+                            <div id="p8-selected-caption" class="p8-nb-ticket-note">Sinkron otomatis dengan tombol cepat dan input kustom.</div>
+                        </div>
+                    </div>
+
+                    <form id="p8-qris-form" class="p8-nb-controls" novalidate>
+                        <div>
+                            <span id="p8-preset-label" class="p8-nb-field-title">1. Pilih Nominal Cepat</span>
+                            <div class="p8-nb-presets" role="group" aria-labelledby="p8-preset-label">
+                                <button type="button" class="p8-nb-btn p8-nb-preset-btn" data-amount="10000" aria-pressed="false">Rp10.000</button>
+                                <button type="button" class="p8-nb-btn p8-nb-preset-btn" data-amount="25000" aria-pressed="true">Rp25.000</button>
+                                <button type="button" class="p8-nb-btn p8-nb-preset-btn" data-amount="50000" aria-pressed="false">Rp50.000</button>
+                                <button type="button" class="p8-nb-btn p8-nb-preset-btn" data-amount="100000" aria-pressed="false">Rp100.000</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="p8-custom-amount" class="p8-nb-field-title">2. Atau Ketik Nominal Kustom (Minimal Rp1.000)</label>
+                            <div class="p8-nb-input-row">
+                                <div class="p8-nb-input-group">
+                                    <span class="p8-nb-prefix" aria-hidden="true">Rp</span>
+                                    <input
+                                        id="p8-custom-amount"
+                                        name="customAmount"
+                                        type="text"
+                                        inputmode="numeric"
+                                        autocomplete="off"
+                                        value="25.000"
+                                        placeholder="Contoh: 15.000"
+                                        aria-describedby="p8-amount-status"
+                                        class="p8-nb-input"
+                                    >
+                                </div>
+                                <button type="button" id="p8-clear-amount" class="p8-nb-btn p8-nb-clear-btn">Kosongkan</button>
+                            </div>
+                        </div>
+
+                        <div id="p8-amount-status" class="p8-nb-status" data-state="valid" role="status" aria-live="polite">
+                            <span id="p8-status-tag" class="p8-nb-status-tag">SIAP</span>
+                            <span id="p8-status-text">Nominal Rp25.000 valid. Tekan tombol merah di bawah untuk menampilkan kode QRIS simulasi.</span>
+                        </div>
+
+                        <button type="submit" id="p8-open-qris-btn" class="p8-nb-cta">
+                            TRAKTIR KOPI LEWAT QRIS
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div id="p8-qris-modal-backdrop" class="p8-nb-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="p8-qris-modal-title" hidden>
+        <div class="p8-nb-modal">
+            <div class="p8-nb-modal-head">
+                <div>
+                    <span class="p8-nb-stamp">TIKET SIMULASI QRIS</span>
+                    <h3 id="p8-qris-modal-title" style="font-size: 1.25rem; font-weight: 800; margin: 0.45rem 0 0 0; color: #000000;">
+                        Rincian Traktir Kopi
+                    </h3>
+                </div>
+                <button type="button" id="p8-close-modal-btn" class="p8-nb-close-btn" aria-label="Tutup jendela QRIS">
+                    Tutup
+                </button>
+            </div>
+
+            <div class="p8-nb-summary-grid">
+                <div class="p8-nb-summary-cell">
+                    <span class="p8-nb-ticket-label">Nominal Terpilih</span>
+                    <div id="p8-modal-amount" style="font-size: 1.35rem; font-weight: 800; margin-top: 0.2rem; font-variant-numeric: tabular-nums;">Rp25.000</div>
+                </div>
+                <div class="p8-nb-summary-cell" style="background-color: #ffffff;">
+                    <span class="p8-nb-ticket-label">Kode Referensi Unik</span>
+                    <div id="p8-modal-ref" class="p8-nb-ref-code">P8-KOPI-0000</div>
+                </div>
+            </div>
+
+            <div class="p8-nb-qr-stage" aria-live="polite">
+                <div id="p8-qr-loading" hidden>
+                    <p style="font-weight: 800; font-size: 0.95rem; margin: 0; color: #000000;">Menyiapkan matriks QR simulasi...</p>
+                    <p style="font-size: 0.82rem; margin: 0.3rem 0 0 0; color: #1f2937;">Menyusun kode referensi unik untuk nominal terpilih.</p>
+                </div>
+                <div id="p8-qr-ready">
+                    <div id="p8-qr-svg-holder" style="display: flex; justify-content: center;"></div>
+                    <div style="margin-top: 0.6rem;">
+                        <span class="p8-nb-qr-caption">[SIMULASI QRIS - BUKAN KODE PEMBAYARAN AKTIF]</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p8-nb-modal-actions">
+                <button type="button" id="p8-copy-ref-btn" class="p8-nb-btn p8-nb-action-blue">
+                    Salin Kode Referensi
+                </button>
+                <button type="button" id="p8-regen-ref-btn" class="p8-nb-btn">
+                    Buat Kode Baru
+                </button>
+            </div>
+
+            <div class="p8-nb-disclosure">
+                <strong style="color: #000000;">Catatan Transparan:</strong>
+                Matriks QR di atas merupakan pratinjau antarmuka statis dengan kode referensi lokal. Agar dapat dipindai secara nyata di aplikasi bank atau e-wallet, widget ini perlu dihubungkan ke backend payment gateway (misalnya Midtrans, Xendit, atau DOKU) atau payload QRIS dinamis yang aktif.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var MIN_AMOUNT = 1000;
+            var MAX_AMOUNT = 50000000;
+            var currentAmount = 25000;
+            var currentRefCode = '';
+            var lastFocusedElement = null;
+            var renderTimer = null;
+
+            var form = document.getElementById('p8-qris-form');
+            var presetButtons = Array.prototype.slice.call(document.querySelectorAll('.p8-nb-preset-btn'));
+            var customInput = document.getElementById('p8-custom-amount');
+            var clearBtn = document.getElementById('p8-clear-amount');
+            var selectedDisplay = document.getElementById('p8-selected-display');
+            var selectedCaption = document.getElementById('p8-selected-caption');
+            var statusBox = document.getElementById('p8-amount-status');
+            var statusTag = document.getElementById('p8-status-tag');
+            var statusText = document.getElementById('p8-status-text');
+
+            var modalBackdrop = document.getElementById('p8-qris-modal-backdrop');
+            var closeModalBtn = document.getElementById('p8-close-modal-btn');
+            var modalAmount = document.getElementById('p8-modal-amount');
+            var modalRef = document.getElementById('p8-modal-ref');
+            var qrLoading = document.getElementById('p8-qr-loading');
+            var qrReady = document.getElementById('p8-qr-ready');
+            var qrSvgHolder = document.getElementById('p8-qr-svg-holder');
+            var copyRefBtn = document.getElementById('p8-copy-ref-btn');
+            var regenRefBtn = document.getElementById('p8-regen-ref-btn');
+
+            function formatNumberId(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            }
+
+            function formatRupiah(num) {
+                return 'Rp' + formatNumberId(num);
+            }
+
+            function parseDigits(rawValue) {
+                var digits = String(rawValue || '').replace(/\D/g, '');
+                if (!digits) {
+                    return null;
+                }
+                return parseInt(digits, 10);
+            }
+
+            function syncPresetHighlight(amount) {
+                presetButtons.forEach(function (btn) {
+                    var presetVal = parseInt(btn.getAttribute('data-amount'), 10);
+                    btn.setAttribute('aria-pressed', amount === presetVal ? 'true' : 'false');
+                });
+            }
+
+            function updateAmountState(parsedAmount, updateInputText) {
+                if (parsedAmount === null) {
+                    currentAmount = null;
+                    if (updateInputText) {
+                        customInput.value = '';
+                    }
+                    syncPresetHighlight(-1);
+                    selectedDisplay.textContent = 'Belum diisi';
+                    selectedCaption.textContent = 'Pilih nominal cepat atau ketik angka minimal Rp1.000.';
+                    statusBox.setAttribute('data-state', 'empty');
+                    statusTag.textContent = 'KOSONG';
+                    statusText.textContent = 'Nominal belum diisi. Pilih tombol nominal cepat atau masukkan minimal Rp1.000.';
+                    customInput.setAttribute('aria-invalid', 'false');
+                    return;
+                }
+
+                if (parsedAmount > MAX_AMOUNT) {
+                    parsedAmount = MAX_AMOUNT;
+                }
+
+                if (updateInputText) {
+                    customInput.value = formatNumberId(parsedAmount);
+                }
+
+                syncPresetHighlight(parsedAmount);
+
+                if (parsedAmount < MIN_AMOUNT) {
+                    currentAmount = parsedAmount;
+                    selectedDisplay.textContent = formatRupiah(parsedAmount);
+                    selectedCaption.textContent = 'Nominal berada di bawah batas minimal Rp1.000.';
+                    statusBox.setAttribute('data-state', 'error');
+                    statusTag.textContent = 'PERIKSA';
+                    statusText.textContent = 'Minimal traktir kopi adalah Rp1.000. Tambahkan nominal agar tiket QRIS dapat dibuat.';
+                    customInput.setAttribute('aria-invalid', 'true');
+                    return;
+                }
+
+                currentAmount = parsedAmount;
+                selectedDisplay.textContent = formatRupiah(parsedAmount);
+                selectedCaption.textContent = 'Sinkron otomatis dengan tombol cepat dan input kustom.';
+                statusBox.setAttribute('data-state', 'valid');
+                statusTag.textContent = 'SIAP';
+                statusText.textContent = 'Nominal ' + formatRupiah(parsedAmount) + ' valid. Tekan tombol merah di bawah untuk menampilkan kode QRIS simulasi.';
+                customInput.setAttribute('aria-invalid', 'false');
+            }
+
+            function generateReferenceCode() {
+                var now = new Date();
+                var y = String(now.getFullYear()).slice(-2);
+                var m = String(now.getMonth() + 1).padStart(2, '0');
+                var d = String(now.getDate()).padStart(2, '0');
+                var alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                var suffix = '';
+                for (var i = 0; i < 5; i += 1) {
+                    suffix += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                }
+                return 'P8-' + y + m + d + '-' + suffix;
+            }
+
+            // Build a deterministic 21x21 pseudo-QR SVG with real finder squares for clear UI preview.
+            function buildSimulatedQrSvg(seedString) {
+                var size = 21;
+                var cell = 8;
+                var pad = 12;
+                var total = size * cell + pad * 2;
+                var hash = 2166136261;
+                for (var s = 0; s < seedString.length; s += 1) {
+                    hash ^= seedString.charCodeAt(s);
+                    hash = Math.imul(hash, 16777619);
+                }
+
+                function inFinder(r, c, top, left) {
+                    var dr = r - top;
+                    var dc = c - left;
+                    if (dr < 0 || dr > 6 || dc < 0 || dc > 6) {
+                        return null;
+                    }
+                    if (dr === 0 || dr === 6 || dc === 0 || dc === 6) {
+                        return true;
+                    }
+                    if (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4) {
+                        return true;
+                    }
+                    return false;
+                }
+
+                var rects = [];
+                rects.push('<rect x="0" y="0" width="' + total + '" height="' + total + '" fill="#ffffff"/>');
+
+                for (var r = 0; r < size; r += 1) {
+                    for (var c = 0; c < size; c += 1) {
+                        if (r >= 8 && r <= 12 && c >= 8 && c <= 12) {
+                            continue;
+                        }
+                        var f1 = inFinder(r, c, 0, 0);
+                        var f2 = inFinder(r, c, 0, size - 7);
+                        var f3 = inFinder(r, c, size - 7, 0);
+                        var filled = false;
+
+                        if (f1 !== null) {
+                            filled = f1;
+                        } else if (f2 !== null) {
+                            filled = f2;
+                        } else if (f3 !== null) {
+                            filled = f3;
+                        } else if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c >= size - 8) || (c === size - 8 && r < 8) || (r === size - 8 && c < 8) || (c === 7 && r >= size - 8)) {
+                            filled = false;
+                        } else if (r === 6 || c === 6) {
+                            filled = (r + c) % 2 === 0;
+                        } else {
+                            hash ^= (r * 31 + c * 17) & 255;
+                            hash = Math.imul(hash, 16777619);
+                            filled = (hash >>> 0) % 10 < 5;
+                        }
+
+                        if (filled) {
+                            var x = pad + c * cell;
+                            var y = pad + r * cell;
+                            rects.push('<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" fill="#000000"/>');
+                        }
+                    }
+                }
+
+                var cx = pad + 8 * cell;
+                var cy = pad + 8 * cell;
+                var cw = 5 * cell;
+                rects.push('<rect x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + cw + '" fill="#e8b923" stroke="#000000" stroke-width="2.5"/>');
+                rects.push('<text x="' + (cx + cw / 2) + '" y="' + (cy + 25) + '" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" fill="#000000">P8</text>');
+
+                return '<svg width="192" height="192" viewBox="0 0 ' + total + ' ' + total + '" role="img" aria-label="Matriks simulasi QRIS untuk referensi ' + seedString + '" style="border: 3px solid #000000; border-radius: 4px; max-width: 100%; height: auto;">' + rects.join('') + '</svg>';
+            }
+
+            function renderTicketQr(amount) {
+                if (renderTimer) {
+                    clearTimeout(renderTimer);
+                }
+                currentRefCode = generateReferenceCode();
+                modalAmount.textContent = formatRupiah(amount);
+                modalRef.textContent = currentRefCode;
+                copyRefBtn.textContent = 'Salin Kode Referensi';
+
+                var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (prefersReduced) {
+                    qrLoading.hidden = true;
+                    qrReady.hidden = false;
+                    qrSvgHolder.innerHTML = buildSimulatedQrSvg(currentRefCode + '-' + amount);
+                    return;
+                }
+
+                qrReady.hidden = true;
+                qrLoading.hidden = false;
+                copyRefBtn.disabled = true;
+                regenRefBtn.disabled = true;
+
+                renderTimer = setTimeout(function () {
+                    qrSvgHolder.innerHTML = buildSimulatedQrSvg(currentRefCode + '-' + amount);
+                    qrLoading.hidden = true;
+                    qrReady.hidden = false;
+                    copyRefBtn.disabled = false;
+                    regenRefBtn.disabled = false;
+                }, 180);
+            }
+
+            function openQrisModal() {
+                lastFocusedElement = document.activeElement;
+                modalBackdrop.hidden = false;
+                document.body.style.overflow = 'hidden';
+                renderTicketQr(currentAmount);
+                closeModalBtn.focus();
+            }
+
+            function closeQrisModal() {
+                if (modalBackdrop.hidden) {
+                    return;
+                }
+                modalBackdrop.hidden = true;
+                document.body.style.overflow = '';
+                if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                    lastFocusedElement.focus();
+                }
+            }
+
+            presetButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var val = parseInt(btn.getAttribute('data-amount'), 10);
+                    updateAmountState(val, true);
+                });
+            });
+
+            customInput.addEventListener('input', function () {
+                var parsed = parseDigits(customInput.value);
+                updateAmountState(parsed, parsed !== null);
+            });
+
+            customInput.addEventListener('focus', function () {
+                setTimeout(function () {
+                    customInput.scrollIntoView({ block: 'nearest' });
+                }, 150);
+            });
+
+            clearBtn.addEventListener('click', function () {
+                updateAmountState(null, true);
+                customInput.focus();
+            });
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                if (currentAmount === null) {
+                    statusBox.setAttribute('data-state', 'error');
+                    statusTag.textContent = 'WAJIB';
+                    statusText.textContent = 'Masukkan nominal terlebih dahulu (minimal Rp1.000) sebelum membuka tiket QRIS.';
+                    customInput.setAttribute('aria-invalid', 'true');
+                    customInput.focus();
+                    return;
+                }
+                if (currentAmount < MIN_AMOUNT) {
+                    statusBox.setAttribute('data-state', 'error');
+                    statusTag.textContent = 'MINIMAL';
+                    statusText.textContent = 'Nominal ' + formatRupiah(currentAmount) + ' belum memenuhi batas minimal Rp1.000.';
+                    customInput.setAttribute('aria-invalid', 'true');
+                    customInput.focus();
+                    return;
+                }
+                openQrisModal();
+            });
+
+            closeModalBtn.addEventListener('click', closeQrisModal);
+
+            modalBackdrop.addEventListener('click', function (event) {
+                if (event.target === modalBackdrop) {
+                    closeQrisModal();
+                }
+            });
+
+            regenRefBtn.addEventListener('click', function () {
+                if (currentAmount >= MIN_AMOUNT) {
+                    renderTicketQr(currentAmount);
+                }
+            });
+
+            copyRefBtn.addEventListener('click', function () {
+                if (!currentRefCode) {
+                    return;
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(currentRefCode).then(function () {
+                        copyRefBtn.textContent = 'Kode Tersalin: ' + currentRefCode;
+                    }).catch(function () {
+                        copyRefBtn.textContent = 'Kode: ' + currentRefCode;
+                    });
+                } else {
+                    copyRefBtn.textContent = 'Kode: ' + currentRefCode;
+                }
+            });
+
+            // Trap Tab focus inside the modal while open and allow Escape to close.
+            document.addEventListener('keydown', function (event) {
+                if (modalBackdrop.hidden) {
+                    return;
+                }
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    closeQrisModal();
+                    return;
+                }
+                if (event.key === 'Tab') {
+                    var focusables = Array.prototype.slice.call(
+                        modalBackdrop.querySelectorAll('button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])')
+                    );
+                    if (focusables.length === 0) {
+                        return;
+                    }
+                    var first = focusables[0];
+                    var last = focusables[focusables.length - 1];
+                    if (event.shiftKey && document.activeElement === first) {
+                        event.preventDefault();
+                        last.focus();
+                    } else if (!event.shiftKey && document.activeElement === last) {
+                        event.preventDefault();
+                        first.focus();
+                    }
+                }
+            });
+        })();
+    </script>
+
 </body>
 </html>
